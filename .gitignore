@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Claude session data
+.claude/
+
+# Output directories and generated files
+aligned_images/
+*.mp4
+*.gif
+
+# User input data (not part of the project)
+input_images/
+
+# Obsolete / scratch files
+make
