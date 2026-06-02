@@ -39,13 +39,13 @@ Two-script pipeline: `main.py` aligns a batch of images to a reference, and `vid
 3. For each image, optionally downscale for keypoint detection (`--detect-scale`, default 0.5; use 1.0 for full-res)
 4. Detect features with SIFT (FLANN matcher) or ORB (BFMatcher/NORM_HAMMING) — `--features`
 5. Match features with Lowe's ratio test (threshold: 0.75)
-6. Compute homography via RANSAC (requires ≥10 good matches; falls back to unaligned image if insufficient)
+6. Compute homography via RANSAC (requires ≥10 good matches; excludes frame from output if insufficient, advances chain reference)
 7. Apply perspective warp at full resolution and write result to output directory
 8. Use the just-aligned image as the reference for the next iteration (cumulative/chain alignment)
 
 **Key functions in `main.py`:**
 - `align_images(reference_img, target_img, detect_scale=1.0, features="sift")` — core feature-matching + homography logic
-- `white_balance(reference_img, target_img)` — Reinhard LAB color transfer; always applied against the original reference, not the running chain reference
+- `white_balance(reference_img, target_img)` — Reinhard LAB color transfer on A and B channels only (chrominance; L is unchanged to preserve exposure); always applied against the original reference, not the running chain reference
 - `main()` — orchestrates file I/O and iterates through input directory
 
 **Key functions in `video.py`:**
@@ -55,4 +55,4 @@ Two-script pipeline: `main.py` aligns a batch of images to a reference, and `vid
 - `_parse_width(value)` — parses `--width` as pixels (`"800"`) or fraction (`"50%"`)
 - `_compute_size(orig_h, orig_w, width_spec)` — derives (h, w) from width spec, enforcing even dimensions for H.264 compatibility
 
-**Tests:** `test_main.py` and `test_video.py` use `unittest.mock` to patch `cv2` and `imageio` calls. `test.py` is empty and unused. `test_generator.py` is a helper that uses AppleScript/xdotool to trigger Copilot test generation — not part of the alignment or video logic.
+**Tests:** `test_main.py` and `test_video.py` use `unittest.mock` to patch `cv2` and `imageio` calls.

@@ -33,3 +33,5 @@ aligned_images/
 # User input data (not part of the project)
 input_images/
 
+# Planning docs generated during development sessions
+IMPROVEMENTS_PLAN.md

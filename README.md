@@ -73,7 +73,7 @@ frame_002 ──► [ SIFT → match → RANSAC → warp ] ──► aligned_002
      ...
 ```
 
-If any step fails — too few matches, RANSAC cannot converge, no keypoints — the original unmodified frame is written to output, a warning is logged, and the chain continues from that frame.
+If any step fails — too few matches, RANSAC cannot converge, no keypoints — the frame is excluded from output, a warning is logged, and the chain advances to that frame's position so the next image aligns correctly.
 
 ### Per-image steps
 
@@ -103,7 +103,7 @@ python3 main.py \
 Matches the color distribution of each image to the **original** reference using Reinhard's LAB color transfer. Applied before alignment so fallback (unaligned) frames are also balanced.
 
 ```
-For each channel c in { L, A, B }:
+For each channel c in { A, B }:   (L is left unchanged to preserve exposure)
 
   output[c] = ( target[c] − μ_t ) × ( σ_r / σ_t ) + μ_r
 
