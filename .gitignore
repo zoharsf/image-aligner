@@ -26,6 +26,10 @@ aligned_images/
 *.mp4
 *.gif
 
+# Images
+*.jpg
+*.jpeg
+
 # User input data (not part of the project)
 input_images/
 
